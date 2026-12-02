@@ -1,48 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796012500;
-	b=uAWnVgZbIbTzMqW2TOsnxqrAU/en7n5r+qDGTWDOVz9JQTADLmyJUbdFV4D40GYunk6l
-	 37xVVZ1p++QWLxRiKiMZWfDuSvVuDE69jgZOcUFniIOU/D0J/LVCAsWZxYdXL3xOax9eG
-	 HKoGY9EcvdaR/A6uLLR5XlIs/JI087jpgscWhF8wWsZeMc8Q1boZWr/A1YAadAD3jJMkq
-	 vtas0LjsDsIf7KpzqATkKXV2CEsMVbv4GdlmkPpPaomHU0aIyOup42PVd0rW1wXBeLIFP
-	 T5pWyOcAV8EgH7WfrSRhsuBNBphD4fG0g2AEAUnSylrqwxrJopGV9W5RVEpa2SfLLcg==
+	t=1796174696;
+	b=pJ+ig3ERgMuNUnf2/IFb8fP4fC9EiIy3TkJO96GCjdMYzC0ShKij7j/sTs3eDkhy65RN
+	 YylS1ul4WxMP/NIjtRPj0Vxu2R3P7Pmof36giODVkYR/s0o5GVXSsA2SPkRZSMUh9lHwo
+	 hOrrhDXmvmI1ZHjJPjV/pcedwK3+RD/3kAZGt3UZ6rApy9Ln8zCqob9zw1JyY3iAeiDbr
+	 M7dFyXSJa1gSlm0FizffH4lGyG+2bfI3IznXRbi7P3neQfNVi1NPxRswTIy4h09bicRKg
+	 PEmbJz+Tus/B5eqNx846pqw4Ca5y0zaf9qz1bPY0qp7ih2eGyHDQ/voCDstpV55yqxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796012500;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=1TiR7gsLaUM/IRub2fVcU1PhBEcUFE1HefnlPBQQsSw=;
-	b=TZOd1TU8AD1qMT0PPW/49MxbZS6f0W7ZCst6SrgHGi3mzErVTkX8FdCh1AlNCkClO13H
-	 WIIcwnRWgirdqkOwR15esff0xHqIzrNZZHcBa4rxqt2Biyx6AEcF7jDAW2bPrBmtLdUhJ
-	 tA7n4cH7QeFV2FhDjAqt5/XlJx9O4iQMUszdGFH0ub4EVObAgN56styIM/MzznpvBv/mn
-	 ybE6zn1a4NGVNhZTgOffm26mYcCu1Vn9xJgrG3WuR0OeYFjqg03ZjttyFB8eUNa/zZiAn
-	 B3yO+JhjyCUp+UCBuE161J5AOrETjzjMzvHS7kcOQUVSVUgcM4rsSRLcYyToPh6mKqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174696;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=YGyMDEQ5O4F76a0f1Lj9ctSY1xxxA38/7yIffDEgnMw=;
+	b=dowL5fKBWTjS8IJ/ka7LgEO51YKfNjYi0/DVOAAuiXg+WaqIhX1V+xwet9tAwNEdEAaD
+	 FJqxVNrYI0XdpolOV0yFp+JuAqyqWzIZJpOsepOIv5YYj3uwDQk4+lPYIOYsDsSmo7XK1
+	 S+t7WLdiZh25EZHCJ6iMO8+S7WjIXUW4lbFgLYkdyT5Yz8B0azLQVnKQru1q4wSagDNxb
+	 voSd/ItPYn+nLjDZg6UJBZ+jbXL3vae2DWMiInjSqOTzoIOeftLxwzfevEt+lnrWjrPId
+	 Kt86d9JU+mi4iBIM3FnM/GTm3Fk210FD1HilfdwXBU7ZV+54Qb0Wckt8L78lAWlw+7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=e1uSdiXV;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43423606A31C
-	for <sashiko@lists.linux.dev>; Mon, 30 Nov 2026 04:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43423606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKR+Sw+r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42FA606A31A
+	for <sashiko@lists.linux.dev>; Wed,  2 Dec 2026 01:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=e1uSdiXV
-Received: from [10.95.64.116] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 1E08820B7166;
-	Sun, 29 Nov 2026 20:21:25 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1E08820B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796012486;
-	bh=1TiR7gsLaUM/IRub2fVcU1PhBEcUFE1HefnlPBQQsSw=;
-	h=Date:To:From:Subject:From;
-	b=e1uSdiXVpS87WKFKHzJXPoOHweZZLzdfJZ5sLLs5tgdXBkUfBgC5RLhQpfrHmNsfh
-	 hIyjiTlQIcqydIb35QCnTNnhzUi+G12DRCKatogNGN3m3AWuR6hUUMevzhc3ADe7Q3
-	 ZWD898eFjhNQ2JMFUOrAwhdrXAD/sYCh2k3du8F8=
-Message-ID: <774837f1-6ef0-49fe-9031-852a5a2ff536@linux.microsoft.com>
-Date: Mon, 30 Nov 2026 09:51:29 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKR+Sw+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7472E1F000C1;
+	Wed,  2 Dec 2026 01:24:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796174696;
+	bh=YGyMDEQ5O4F76a0f1Lj9ctSY1xxxA38/7yIffDEgnMw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=dKR+Sw+raCYwfjApXHuitXQyZXWarK+qT4U1/Qrp1yxm8exiZRGDtlPQG4NruAb6z
+	 c+EbYO/3QXb8RpVAwXiZKjGiFBwSDyRgcJvCoIuGhwQlgZ7xxNT4iXmuV1ZRaky1A0
+	 vPtMlIgeijvCulwpTH0Oet4sSle4n+xCxhoBmQzsC8hUpMOOPB3QixyXc/KiJ1yQas
+	 eN9xi1elvBdpVVKRloH8WI6YCghA2nNsSSABa/Cr0ujbpTdOd3AmYaovWqYlp1WIQh
+	 OIDWV+Rfdq/GLtQITLpax0FW+rgmMH0ajDa/N6VV98KkJP5lkJumgvyKEl6JKLvdXE
+	 5vv2FfhOWmfqg==
+From: Roman Gushchin <roman@kernel.org>
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: sashiko@lists.linux.dev,  roman.gushchin@linux.dev
+Subject: Re: Request for Sashiko bug triage/comment access (Hyper-V subsystem)
+In-Reply-To: <774837f1-6ef0-49fe-9031-852a5a2ff536@linux.microsoft.com> (Naman
+	Jain's message of "Mon, 30 Nov 2026 09:51:29 +0530")
+References: <774837f1-6ef0-49fe-9031-852a5a2ff536@linux.microsoft.com>
+User-Agent: mu4e 1.12.15; emacs 30.2
+Date: Wed, 02 Dec 2026 01:24:56 +0000
+Message-ID: <7ia4wlpsv5hz.fsf@castle.c.googlers.com>
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -52,24 +58,24 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: sashiko@lists.linux.dev, roman.gushchin@linux.dev
-From: Naman Jain <namjain@linux.microsoft.com>
-Subject: Request for Sashiko bug triage/comment access (Hyper-V subsystem)
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-Hi Roman and Sashiko team,
+Naman Jain <namjain@linux.microsoft.com> writes:
 
-I am a Linux kernel developer working on the Hyper-V subsystem, and I
-have been assigned a bug reported by Sashiko
-(https://sashiko.dev/#/bug/linux-a5793dcd-bdc2-4b4d-b067-250de398bc53).
+> Hi Roman and Sashiko team,
+>
+> I am a Linux kernel developer working on the Hyper-V subsystem, and I
+> have been assigned a bug reported by Sashiko
+> (https://sashiko.dev/#/bug/linux-a5793dcd-bdc2-4b4d-b067-250de398bc53).
+>
+> Could you please authorize my email address
+> (namjain@linux.microsoft.com) so I can log in to sashiko.dev to comment
+> on and triage this bug, as well as future Hyper-V issues reported by
+> Sashiko?
 
-Could you please authorize my email address
-(namjain@linux.microsoft.com) so I can log in to sashiko.dev to comment
-on and triage this bug, as well as future Hyper-V issues reported by
-Sashiko?
+Hello Naman,
 
-Thanks,
-Naman
+assigned bugs should work now, but for the rest, please, send an email
+with corresponding maintainers in cc or please ask them to send a
+corresponding PR. I rely on maintainers to decide who they want to
+delegate.
