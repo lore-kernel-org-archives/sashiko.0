@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175541;
-	b=vjWVS69EQdC+wmvvXCFG6+wIiL2vNbjjAIX0I/r1+hvDVPqOCaaPgKyk+Z4qPw3tP9Gl
-	 /tlqcWwOPnlbArPQj65NAz3bgNMyk92j4PGLWWgZvBtHdld6tNBcM1JGHbHT7rthLa5bi
-	 4hhbTzBZ6754EVY8gMIwnP6QKuaRlMJWGO7mxmlsd5FQsWd2bnkNU0Rrec8la4qNdO/d4
-	 LdKfhvtFrzmMx82W7m0HDAyz2eHh5vZSOM8b/UYDmMYkqnemif2zyyiMuW+xXgBEyFQe9
-	 3+n+PVXbl/lcLtJUX6nQRmxIwdugS/mUdvsCs/I8/ajgDgUfcn19e2rMv16Df0eSUTA==
+	t=1796183883;
+	b=T+uvzGVYv/3cfLdtnUgnBpCmbfr/sS9Ot1bAIt75MS9pNVHcbnBDOjExWfzadeHMiH1v
+	 pyzKQ2GbKJJynAMfrkFsdGSjSechpMx+XKpHQelRMuomOpoW/jseMlHItC75b1rWYkApY
+	 780j1w/TdXSzCJfobDwpHyReVECwTNJEAxGhayNtKk+eTJ6mew+C1R4u201jnhl5GauQm
+	 iQP4JI14K5Zcq68GBhshcwxz6DYkzPM1kwxpglPat5NrK9JkqEe3DoIJL3bKyqEUnPdOb
+	 mgkOJiYnHii5FbwwVLKASVXkziTJKodFlCCL6Ew8/G6uEEVUVX6PfQJrZ9pCc4OEmWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175541;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=uvZj6F5toyPAVnv/S0n2T0FhAk51mwj7HBOvjQ6t5PM=;
-	b=LxJvZuUsIiQyimo7FfDK2pyX+t7UkYGym9Ecqb1hXtuBSuOk89u0nI7vD0v7qqsHZwbJ
-	 +YexurVQTkuqVn9XdPqiMNw9atYugjAhQYxVpV4STrsEu1dLckaDBzkXAD0DOYUkvdiLi
-	 0gBV2mDfS8ZwWA5kM4znLNi3/RS7F4coNVz+RVL1noogcCV7aPs7E52WeF/gXG/trv3Ae
-	 FSx2f/202wA+JbQtluFhMkkKRw3PeWWxAJIuJdznIpkDR1AvVAxV5Yn7XslZOUnaaphpS
-	 +KkjzgQ6e2i4AmucDywpZFIH+SSiBbe7T2o1l1LhocHayBvkt0RvnA08XCNxvo947IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183883;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5tYrIi6RX4ssp99eHk8J4nODX0sEQnY/Dj/mHdDd38U=;
+	b=L2IdOFjaI4CIBXKXZndY4Osr3NSegcX8WivXvaYNC0OCXfZAxxzjQd6d51YazVXFlhi4
+	 KDi/PMoSmv67px6FIae+BNU9flj6Zeo2JW9jVjqirsXrEwx23yxW/cuGyq2NTGGfkH4IF
+	 dRERZ+VIYgaOg2dyz2K/Ak8ojlGRCuD7fvbj2926GOGfwa8Pd98QSyc2g7CikyQHuH/A0
+	 CnyuJ7K0ynjWJ9YW7Ts+m9oyFHP6aTTCKnWTcev7nyysrkLcmTiyQgV+lAQTOCGM+QPIa
+	 GX0UpgLfZB4WmKnFCt1LtYgHBVYaSaSCYosfGMpykY8VkLmFT6daMuCGqwbvgSXnHdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWK3pJbr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=kjxEY9v2;
+	arc=none smtp.remote-ip=91.218.175.170
+Received: from mta0.migadu.com (out-170.mta0.migadu.com [91.218.175.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAA9606A31A
-	for <sashiko@lists.linux.dev>; Wed,  2 Dec 2026 01:39:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37A6606A31A
+	for <sashiko@lists.linux.dev>; Wed,  2 Dec 2026 03:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWK3pJbr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0E11F000C1;
-	Wed,  2 Dec 2026 01:39:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796175540;
-	bh=uvZj6F5toyPAVnv/S0n2T0FhAk51mwj7HBOvjQ6t5PM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=cWK3pJbr8mJ9OUiSllE5/8rtrH3bQX5B6nSZv7+mj8Z3xvdTbl7sBzGGlnFWBLkts
-	 u4bTikqwPOgne1yRQ77Rd1tTLqf5xUPlAxHiwVdDFSypP7mXl2mV4f00z3OC9/bxhW
-	 nNjDrQ4IWavIfCSotzB1KLW8eVRFaOXPmSL6swOhtrKJAUH7epnwvniyMkcSsSLYnr
-	 5kATip5/lJLfRC0eZeJ4PIHL9sG1QZsV26624Au5CIfnw+Ru/hMojsnqgj/b97AiJp
-	 pcMGQk7FsDoqeXyJRPF+EbPPjwQD1+jZcn5jHBnS93lFOlHB4CHuAEBptX8E2aCH1o
-	 FIqoXcT8cGCHg==
-From: Roman Gushchin <roman@kernel.org>
-To: Weijie Yuan <wy@wyuan.org>
-Cc: sashiko@lists.linux.dev,  Dongliang Mu <dzm91@hust.edu.cn>,  Alex Shi
- <alexs@kernel.org>,  Yanteng Si <si.yanteng@linux.dev>,  Chen-Yu Yeh
- <chenyou910331@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=kjxEY9v2
+X-Envelope-To: sashiko@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=JeMjUyaz1p4TlN3GAD1t42TbS1wv1e1aZj8RRdUHm5o=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796183880; v=1; x=1796788680;
+ b=kjxEY9v2P322WnHIci8V2o5uwIuVVVTjC7YWr5ve+nuxKQpJfYdHtUvuWh2+cBkawQIOj76L
+ 4YYkTWb1b2MDE/hdEZVlMLv10oMJpXS1R8cqq/9eh3NmCKKI2m+xDwYy8iEUI86GleA7lVdcVhp
+ YXef9mBySR63t/KlHO+ClVVC4dlS8oWZMFQ8AsbVkaSy802Hhy6yL9puDMYpbyo77MMk6fOR3Wo
+ QWjvipOuLXlYYBYlcWcil3WUbh2XoH9QoFtWjBEuXCZPsfaXfGB4+vtuaaOuMbAfBpj6LPeyKRW
+ eRqjN63ZjU3F5CuucT+WYc7WoRCWcVQ2bMv6l4j6RDrSg==
+X-Envelope-To: sashiko@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 3f810eb4c1e6e54f;
+	Wed, 02 Dec 2026 03:58:00 +0000
+X-Mizu-Trace-ID: 3f810eb4c1e6e54f
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 11:57:53 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Roman Gushchin <roman@kernel.org>
+Cc: sashiko@lists.linux.dev, Dongliang Mu <dzm91@hust.edu.cn>,
+	Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>
 Subject: Re: Request to enable Sashiko for zh_CN & zh_TW
-In-Reply-To: <awV6oyzXeaisqvmS@wyuan.org> (Weijie Yuan's message of "Tue, 24
-	Nov 2026 19:53:07 +0800")
+Message-ID: <aw-XQaXS28h9laEb@wyuan.org>
 References: <awV6oyzXeaisqvmS@wyuan.org>
-User-Agent: mu4e 1.12.15; emacs 30.2
-Date: Wed, 02 Dec 2026 01:39:00 +0000
-Message-ID: <7ia41p80v4uj.fsf@castle.c.googlers.com>
+ <7ia41p80v4uj.fsf@castle.c.googlers.com>
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -60,36 +67,46 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7ia41p80v4uj.fsf@castle.c.googlers.com>
 
-Weijie Yuan <wy@wyuan.org> writes:
+On Wed, Dec 02, 2026 at 01:39:00AM +0000, Roman Gushchin wrote:
+> Weijie Yuan <wy@wyuan.org> writes:
+> 
+> > Hi Roman,
+> >
+> > With LKML no longer one of the default lists for Documentation
+> > [3a198413bb71 (docs: submitting-patches: make LKML a list of last
+> > resort again, 2026-11-13)], our translations directory therefore
+> > sometimes will possibly lose reviews from Sashiko, as linux-doc list
+> > does not enable Sashiko.
+> >
+> > I've talked with Dongliang Mu about this and we agreed to keep
+> > Sashiko turning on for our paths, without touching the whole
+> > linux-doc list:
+> >
+> >   Documentation/translations/zh_CN
+> >   Documentation/translations/zh_TW
+> >
+> > I'm not sure that whether Sashiko could be configured for specific
+> > path like this since it seems that I didn't see any docs for this
+> > use case. Roman, may I ask that is there any workaround?
+> 
+> Hi!
+> 
+> Sorry for a long reply.
+> 
+> I'd suggest to maybe ask linux-doc maintainers if they are ok to enable
+> it list-wide? Or create a separate list?
 
-> Hi Roman,
->
-> With LKML no longer one of the default lists for Documentation
-> [3a198413bb71 (docs: submitting-patches: make LKML a list of last
-> resort again, 2026-11-13)], our translations directory therefore
-> sometimes will possibly lose reviews from Sashiko, as linux-doc list
-> does not enable Sashiko.
->
-> I've talked with Dongliang Mu about this and we agreed to keep
-> Sashiko turning on for our paths, without touching the whole
-> linux-doc list:
->
->   Documentation/translations/zh_CN
->   Documentation/translations/zh_TW
->
-> I'm not sure that whether Sashiko could be configured for specific
-> path like this since it seems that I didn't see any docs for this
-> use case. Roman, may I ask that is there any workaround?
+Yes, sure. We'll discuss this soon and then hopefully come back with a
+consensus that satisfies everyone.
 
-Hi!
+> I'm somewhat resistant to create very granular configurations because
+> it might complicate things very quickly.
 
-Sorry for a long reply.
+Completely understood and agreed. Excessively granular configuration is
+likely to backfire. Thanks for bringing back some sanity to me ;-).
 
-I'd suggest to maybe ask linux-doc maintainers if they are ok to enable
-it list-wide? Or create a separate list?
-I'm somewhat resistant to create very granular configurations because it
-might complicate things very quickly.
-
-Thanks
+Thanks!
