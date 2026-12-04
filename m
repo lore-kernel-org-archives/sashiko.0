@@ -1,43 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372067;
-	b=cNbnNr0p16JvWLrBXGpbhVk2EvrZoznnTU1kE6iNkyBL3i59gLifFR4aebeNDLRKFfkE
-	 gv3B92yPsDd1lbKuKrKkdXdHjjqzWSGt+/TQIfmm3VOPcKHGFvvc/FILBwPJm1d9XHL0B
-	 9GlxpOyOqx92ljhuTWF4PSXzCB1bbIi/T4uI739MD7BR03vzBssjhrVCy5PIDZW1Esv+C
-	 W17WAyH4jd48o0BzOLfEpYmgu7TznuFKIeSd6MCw8wiZbPsOHz/lpoOQwNrSOM3MAxDrm
-	 Kis+EB8vR9meBOCFQ7syiS1tjBTmmeLs/CYYYvY1EcKp2Ac/RFwqEN//nP3YMMKoDqQ==
+	t=1796374785;
+	b=QXSbVIQm0xd9MN7fa8fgYDupIQ1025tiCjh12frcAY49W7ImkRgTTFkKgnMd665kjsq5
+	 S/kq1OnfPNT9Rjh1BsUUJrvkQE78TWzmiMJes1bOe/xpYpwRfSOnQhi/0YX9pCuH3MYzb
+	 RuMifeQNYI2eCIQbiM5+FdQ3sUF+KDod1Y1zYyH+UV10y/s0sAXEPJYFQMDdB3rc0DRJ3
+	 D3b1PhmcBzUf2g4HnGUFEtLLuGR8S3FeWm87TQVwOlS04bWmqeSxior5574XdGh2PXROx
+	 HwrsN/Swc73YKZux8yC/EQ2tFSpUGTJsxqq7iwVWwv/YwIgFRfVZUbcjRaSJBCifiMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372067;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=Np3d7Q9ZPF0B30OfWxcm+jgTFY3RR0cx2aNZsPbFQn4=;
-	b=MHpkxgTiYdjf2HOl8cuZfNMIna0G7mt/Tefa4P6ZvfGRXR4ZHkCZnhpgi65vephd6ctI
-	 5tAvDiG7Ut4sT8IXmgTKXKC4OAzSWvtvJDBLepw/jua56LL0zAxATsgXNTA5CN3FevnK8
-	 tNXX+CpusvPClRJhlWV8m5QCVUKnjg6S7DU7v7jWSRTNe81xeVOAcsEuVNkoqSjclo/7o
-	 GTpaOwcMNQal4FmN11HNXJ9+NpISc/rKtQ+v0vKPEQQ2de5VLAeYRb1mTSwCdK03F6hWU
-	 SdFkhsBkBrJNL73EOmh14/u8pmmddEEPlXW00Hq2GjTMtQbXCNcQaK3Exdiy2tnnYHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374785;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8DaJzaqzXUU8UuqXuUP3Ux0e5tRlGWAcB+q+uNyDaOg=;
+	b=1VJW6TnZhk7mzydsG8ioZLKoMwhIKFU2c/+SLtDS9uhHynj0aEfmn0k5u3cevisDcDrz
+	 dMOEA4vwuYC1VWXcbWY/F0NBOoSmh4Le4cKgNEgph+hXmX8a3almmgu4CEXCh9N+NymJL
+	 8eou1723jsuWMPyBDN8cCWLvDraR49En/6+dClPuClU4c4QMgo8KPUnty3DUuaoydxyjz
+	 MQrUtczFOsGpCr9RUiNF9VBNwGMP8Bjzh47IzUpJLvMO1/Grlp0lRk6QBChyk3ShjTFB1
+	 eEI9rJHkPEBIzZtJV3dkDVshb/E4DrYz3JPHuPMzmqekGK9AMNXZGlOD5RubgQ/niLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=cHnFY+8x;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C583606A322
-	for <sashiko@lists.linux.dev>; Fri,  4 Dec 2026 08:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C583606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 267ED68B05; Fri,  4 Dec 2026 09:14:21 +0100 (CET)
-Date: Fri, 4 Dec 2026 09:14:20 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Keith Busch <kbusch@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>, sashiko@lists.linux.dev,
-	hch@lst.de
-Subject: Re: request to subscribe linux-nvme
-Message-ID: <20261204081420.GA16447@lst.de>
-References: <as5G7HWh3TovdMOq@kbusch-mbp> <7ia4h5ip8teq.fsf@castle.c.googlers.com> <as6CeWap_6TyitY4@kbusch-mbp>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE0D606A32C
+	for <sashiko@lists.linux.dev>; Fri,  4 Dec 2026 08:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CE0D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=cHnFY+8x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=From:Cc:To:Date:Message-ID;
+	bh=8DaJzaqzXUU8UuqXuUP3Ux0e5tRlGWAcB+q+uNyDaOg=; b=cHnFY+8x5WFQlV295gaeJTb9tU
+	J5BjT9HmxFmx2hqTgSj1Ac7wfo98YDwisZttsyJptA8kN97gODp87k1IgR5ae/ziUvw7yZAYob0cH
+	ARNVbOaXJlrw6OHvHeHiEKpXNo0kZDzBka8u5oOkz+SLU8CbCukdqsMEZs+EjD/VAsQJh/K65aH3k
+	eiSd4CI+HCbkoH6iLm4zPNhn+2D87uLbJog9WDTXnF8DmNJqzqyzqet0JfMCmKD2NUJxUKpd0zYdv
+	uZZB15SRFfU5/GA9nxM0ShEzgiyFOCIuWRWd0MpEmOuAgbesMArzdxYtzCAKFCpR0E7/s+72+av8m
+	L3Tvs81LAnBJl63oEko2c+goLu0XlFXEU/9HfIo3xB2/73NOfUjX6aspiAsj3BslH6mboIYxK7NcV
+	V1HVtsO2jp7OulWXFpQoirjzxoodeSsYHzAxFHyh/CZGYbVCco50ySAu/duPrMYkvc/taeTCobCyP
+	PS0r9kX9tTFbIaXHbbm5Kug5;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xZP8g-00000000FKb-41V0;
+	Fri, 04 Dec 2026 08:59:35 +0000
+Message-ID: <d85bfa62-ae92-427d-9f4d-b93e445612d9@samba.org>
+Date: Fri, 4 Dec 2026 09:59:34 +0100
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -47,33 +59,53 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <as6CeWap_6TyitY4@kbusch-mbp>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+User-Agent: Mozilla Thunderbird
+Subject: Re: Fwd: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in
+ rdma_disconnect()
+To: Roman Gushchin <roman@kernel.org>, Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, sashiko@lists.linux.dev
+References: <sashiko-outbox-245836@kernel.org>
+ <90c481a1-9d53-4f2f-937d-c59121942673@samba.org>
+ <4938508f8c4c862a43b0674a07c44123@manguebit.org>
+ <7ia48q25ho2z.fsf@castle.c.googlers.com>
+Content-Language: en-US
+From: Stefan Metzmacher <metze@samba.org>
+In-Reply-To: <7ia48q25ho2z.fsf@castle.c.googlers.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-We get a relatively high amount of "does not apply" for nvme.
-This seems beause Sashiko doesn't try to apply the patches to the
-actual nvme branches (nvme-<ver>, where <ver> is the current
-and next merge window, but instead tries the not relevant and
-very out of data master branch instead.  So it looks like we'll need
-to update the configuration somehow.
+Hi Roman,
 
-On Tue, Oct 13, 2026 at 01:11:53PM -0600, Keith Busch wrote:
-> On Tue, Oct 13, 2026 at 04:19:41PM +0000, Roman Gushchin wrote:
-> > Keith Busch <kbusch@kernel.org> writes:
-> > 
-> > > Hi,
-> > >
-> > > Christoph and I maintain the linux-nvme driver and we would like to
-> > > subscribe our mailing list to the sashiko review system. Our mailing
-> > > list can be found on lore here:
-> > >
-> > >   https://lore.kernel.org/linux-nvme/
-> > 
-> > Sure, added, will roll out later today. Do you want email delivery or
-> > just web ui?
+>> Stefan Metzmacher <metze@samba.org> writes:
+>>
+>>> I'm wondering if linux-cifs should also have similar setting
+>>> for sashiko like linux-rdma. I find it useful to get the report
+>>> by mail, it also means it's obvious that a vN+1 posting is needed.
+>>> before starting to review.
+>>>
+>>> What do you think?
+>>
+>> Yes, I find it very useful, too.
+>>
+>> Roman, could you please set up
+>>
+>>          linux-cifs@vger.kernel.org
+>>
+>> to receive sashiko's review over email?
 > 
-> Thanks! Let's start with the email delivery enabled. If it's too much,
-> maybe we can change it later, but I'm okay with seeing emails for now.
----end quoted text---
+> Sure, done. Will roll out it tomorrow.
+
+Thanks!
+
+So far I'm able to see bugs found by sashiko for the smbdirect code,
+most likely because I'm listed there as reviewer.
+
+Would it be possible that I can get access to the smb client and server bugs,
+while not listed on the specific MAINTAINERS sections
+(and I prefer to not being listed as reviewer there)
+
+If there's an easy have to archive that, it would be great,
+if not that's also fine.
+
+metze
