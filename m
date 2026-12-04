@@ -1,53 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345069;
-	b=ykp8hmbGPmSX0TMIpiOdVNp5RKQ3l7dJRemAEvdbLlJjgNE1QWizvcdRgDeIMjvQFcrs
-	 chdDrd5b8QQNznZBBH9B7y+nKkqdlp/pnI47k6YWDx/LuoUwqZTjXhvrvYqegnc47xPO8
-	 cIf+y4S5fPH+FqHV3gOVjc6dtP5aZo6UJB7KLzGUZ24tiv0BAAAz14qb/B1cNQGLzJgvO
-	 /yt9JmqLYH67UY2RQ5BvHOQOr8TO354qErBoKIku970WvrKI2wRW687iO4VNtPfoC+tcO
-	 vDkYMzzs8DrAAwcXHd8o/WJpuTecknhcZ4gJhrWF69tZAFBkHxPO7PiyBDOq6YFCTEg==
+	t=1796372067;
+	b=cNbnNr0p16JvWLrBXGpbhVk2EvrZoznnTU1kE6iNkyBL3i59gLifFR4aebeNDLRKFfkE
+	 gv3B92yPsDd1lbKuKrKkdXdHjjqzWSGt+/TQIfmm3VOPcKHGFvvc/FILBwPJm1d9XHL0B
+	 9GlxpOyOqx92ljhuTWF4PSXzCB1bbIi/T4uI739MD7BR03vzBssjhrVCy5PIDZW1Esv+C
+	 W17WAyH4jd48o0BzOLfEpYmgu7TznuFKIeSd6MCw8wiZbPsOHz/lpoOQwNrSOM3MAxDrm
+	 Kis+EB8vR9meBOCFQ7syiS1tjBTmmeLs/CYYYvY1EcKp2Ac/RFwqEN//nP3YMMKoDqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345069;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=OnlPmtbSzP/NX7nN+0cHuMmI1ITmS0ZHvglKcHFMk8s=;
-	b=4lxq9cQQ1tNMfQibUA2Im9BRqn9/gq1g6EeQEEWGp8BbU2G+A+RwCXFvkSiIE/nsaAZ+
-	 Ixz67jhhWvrfzcnsy1mE7206iPhXCFlyHaemUUw7YEXnIl7ZMVIwzw/KFezMmRieI/0PE
-	 idfg9Ye73T0PSuq7QKv8QyRm1GkI6EmP01mOs+44UFWPUOOjkzBofBELMYR+QoUetiGck
-	 h6JmOz/5egpsIs29xzilflvVqRyMH5dz0T+lKwgsCouIWM0kP9bwtG+4v+lj6H8OerLnU
-	 kbR2I3D+VGMoPe1amCwhEyD0zogc7+Orm7gr+rZzw+fq2DS+bXriz8EuaHGH07jWHGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372067;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=Np3d7Q9ZPF0B30OfWxcm+jgTFY3RR0cx2aNZsPbFQn4=;
+	b=MHpkxgTiYdjf2HOl8cuZfNMIna0G7mt/Tefa4P6ZvfGRXR4ZHkCZnhpgi65vephd6ctI
+	 5tAvDiG7Ut4sT8IXmgTKXKC4OAzSWvtvJDBLepw/jua56LL0zAxATsgXNTA5CN3FevnK8
+	 tNXX+CpusvPClRJhlWV8m5QCVUKnjg6S7DU7v7jWSRTNe81xeVOAcsEuVNkoqSjclo/7o
+	 GTpaOwcMNQal4FmN11HNXJ9+NpISc/rKtQ+v0vKPEQQ2de5VLAeYRb1mTSwCdK03F6hWU
+	 SdFkhsBkBrJNL73EOmh14/u8pmmddEEPlXW00Hq2GjTMtQbXCNcQaK3Exdiy2tnnYHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=JjxLQqdj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBBDF606A322
-	for <sashiko@lists.linux.dev>; Fri,  4 Dec 2026 00:44:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=JjxLQqdj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 692791F000C2;
-	Fri,  4 Dec 2026 00:44:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796345068; bh=OnlPmtbSzP/NX7nN+0cHuMmI1ITmS0ZHvglKcHFMk8s=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=JjxLQqdjwOCMOlsYfM2X9+yd3jdRQ5ygV+/fAbWOgB6g3JLwqEaDyZwrkEagbmfm3
-	 UMJz8h40MdMIBuhwRjyH6/ANp+THXP6FcM6THVzR15IlWsBsb6xpkiHdNd+GRZC06g
-	 pTWJA8Dme/2clsl4ctOoJgToFpWQknLrosUhSwOE=
-From: Roman Gushchin <roman.gushchin@linux.dev>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>,  sashiko@lists.linux.dev,
-  Hyunchul Lee <hyc.lee@gmail.com>,  Baolin Liu <liubaolin12138@163.com>,
-  Baolin Liu <liubaolin@kylinos.cn>,  Sungjong Seo
- <sj1557.seo@samsung.com>,  "Yuezhang.Mo" <Yuezhang.Mo@sony.com>
-Subject: Re: Request for Sashiko Reviews of NTFS and exFAT Mailing List Patches
-In-Reply-To: <CAKYAXd8fRTPDB=zyMk9sa5dCPveKsOkLWVTTySwjLzupq+jSPg@mail.gmail.com>
-	(Namjae Jeon's message of "Thu, 3 Dec 2026 09:05:54 +0900")
-References: <CAKYAXd8fRTPDB=zyMk9sa5dCPveKsOkLWVTTySwjLzupq+jSPg@mail.gmail.com>
-User-Agent: mu4e 1.12.15; emacs 30.2
-Date: Fri, 04 Dec 2026 00:44:28 +0000
-Message-ID: <7ia4zeulg9hv.fsf@castle.c.googlers.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C583606A322
+	for <sashiko@lists.linux.dev>; Fri,  4 Dec 2026 08:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C583606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 267ED68B05; Fri,  4 Dec 2026 09:14:21 +0100 (CET)
+Date: Fri, 4 Dec 2026 09:14:20 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Keith Busch <kbusch@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>, sashiko@lists.linux.dev,
+	hch@lst.de
+Subject: Re: request to subscribe linux-nvme
+Message-ID: <20261204081420.GA16447@lst.de>
+References: <as5G7HWh3TovdMOq@kbusch-mbp> <7ia4h5ip8teq.fsf@castle.c.googlers.com> <as6CeWap_6TyitY4@kbusch-mbp>
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -57,24 +47,33 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <as6CeWap_6TyitY4@kbusch-mbp>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Namjae Jeon <linkinjeon@kernel.org> writes:
+We get a relatively high amount of "does not apply" for nvme.
+This seems beause Sashiko doesn't try to apply the patches to the
+actual nvme branches (nvme-<ver>, where <ver> is the current
+and next merge window, but instead tries the not relevant and
+very out of data master branch instead.  So it looks like we'll need
+to update the configuration somehow.
 
-> Hi Roman,
->
-> Could you please enable Sashiko reviews for patches submitted to the
-> NTFS and exFAT mailing lists?
->
-> exfat@lists.linux.dev
-> ntfs@lists.linux.dev
->
-> It would be helpful to receive a review report by email for each patch
-> series, including any issues Sashiko identifies. Please let me know if
-> you need any more information.
-
-Sure, done. Will roll it out tomorrow.
-
-Thanks
->
-> Thanks!
+On Tue, Oct 13, 2026 at 01:11:53PM -0600, Keith Busch wrote:
+> On Tue, Oct 13, 2026 at 04:19:41PM +0000, Roman Gushchin wrote:
+> > Keith Busch <kbusch@kernel.org> writes:
+> > 
+> > > Hi,
+> > >
+> > > Christoph and I maintain the linux-nvme driver and we would like to
+> > > subscribe our mailing list to the sashiko review system. Our mailing
+> > > list can be found on lore here:
+> > >
+> > >   https://lore.kernel.org/linux-nvme/
+> > 
+> > Sure, added, will roll out later today. Do you want email delivery or
+> > just web ui?
+> 
+> Thanks! Let's start with the email delivery enabled. If it's too much,
+> maybe we can change it later, but I'm okay with seeing emails for now.
+---end quoted text---
