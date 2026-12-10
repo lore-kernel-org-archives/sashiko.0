@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866649;
-	b=iaiZI5SNqTyFiiahySz0o1SV6Zmm2wkyQK/ukcRlKaPJWC93DpgfJLPFXMwWSHG3v7YN
-	 aOe36Nb7+clJJo1R0a24GvslmI+TEZp7SNkmeZV6n6zhkR/E5gBetm8cpOEHoNG4/OTdu
-	 wIt6Zt+CarErt5EM7qX/A5TYgGwvNRW996Zmj0ImUyxIRXq1RlCbq2038Z8dz+cdFTH3s
-	 vFmi3rQtgmAHqCl3+O8KWIcdQiFVsYCrtQQmG88tqGyaufpdVVShhiCyinR/1INEpWHm2
-	 HkqFw18wDv9cebIsoyyfD32NHhyXkBjSzjU/5YHfpCiB+fYUlD9MlJN04TVfMREgFxQ==
+	t=1796866772;
+	b=yliFqQ2PjhcyKplS96eyyo3Li8WfJD2eUe08R/Z0n9IJ3vy44mYhQ/0b60zmPRNE4I99
+	 xvzhDuFbqoMBDML6pqqolrX+9oMrSurZ6uJK2ou6ml2SxQz5BTkvAnUXSg3NYUB7IKr+I
+	 DSM0keR3pqOsCttDqdNFGWLGRbESzNSaxxNlDdmBL87fhJF14D8SefqTXbXc2ZrLh7Kip
+	 QrXsVStdb4rXw2mmJNmF0zdNxNu18v/2CY4qtVVYoK6XWlyEKWZAJbDMtP5mlRP86pRSj
+	 ABr9YvtWchtVBlCprUoOxQH/m5IrmlMebxyBpwXqrJ3vheguoDIrYjmfpuClhlWSTrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=F4rKdyNV+IBoaCceRw5JkQj3Lbc97Sp1AHzzTL7dg9g=;
-	b=fsQcxyq/04gy5nGS/m0KRITeqFk22q90+3tnKogx/1NsrybDk4dOSEUxp6QrMLJSS2nA
-	 pFkZLXiHXSHJSItGVKR5/G00UmywMgb7XJpw0s4XPAYAAx2wvOZZ122gJXFgA4cKnlzC6
-	 0ZC5wPIDMoLPRPYgJJaJw0FDStodkY7jl3Ng2hJE1qvVm9xu9PT0nhipKWKu1cgpp2yeO
-	 q5Bel1Oa2NzHTDTf4vopSpFZ7IyC/Bpnuy2+6tXTMj9ClWVz1bXxljPai1HXfXQCXprH5
-	 wsuZOUJwPEXSrU1YsEtqY3UkXz7RWwGIuBKLNhf+AIuglohtjtH21WcnU2dLOKYZ3VQ==
+	bh=8q1NA/8G26okg+DeIB9W5Xg3fR4+alFse98HeLyr97M=;
+	b=RoexYrpVMv21xenFDhRlMJ5EnZL0BLCNTj/SaJfDbtBrmV9/aWkRxAD7sdFDr7fJHSra
+	 RF4n7i37ZVYGVKTBOhDLWEoLU5/McFr5MNHQMokJRfQHJmOoGUIq2VJt716YkotefJhEH
+	 ap1lHVSS9DSZBkRrKGxKRFaV5RWiqztgu8FkiqRSsbLe8rG8urC3H+bG7fCKB8ZMxiS/I
+	 upvbJk/iBliMS7wv7NHSYETrGRmLRsLiaDBzP4IJOXy0RNvZgFGOv7UTcfCif49C7bMJn
+	 hx529tkiAJkvrW1DrrXyYveLAeOAPuHVvIb5L3bqCT2aUnRqEd25JHgpHlVZ6ON7ARg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b="qhzJdkC/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anpvXsmE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350DE606A31A
-	for <sashiko@lists.linux.dev>; Thu, 10 Dec 2026 01:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBEA606A327
+	for <sashiko@lists.linux.dev>; Thu, 10 Dec 2026 01:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=qhzJdkC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C8B1F0092B;
-	Thu, 10 Dec 2026 01:37:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796866648; bh=F4rKdyNV+IBoaCceRw5JkQj3Lbc97Sp1AHzzTL7dg9g=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anpvXsmE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DEF31F0092B;
+	Thu, 10 Dec 2026 01:39:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796866772;
+	bh=8q1NA/8G26okg+DeIB9W5Xg3fR4+alFse98HeLyr97M=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=qhzJdkC/vP6IKEdXVwloll8g3CjBVPiPsbs3i2aMvBqNyvY0EpRHWrF7JanLG516n
-	 h1XwO8OTWlZTXwZI+LiArdR8zUo4B4Om+4mvqWK2dO6hNRN2rfXNLV9A4i+30BGF2s
-	 vyaA7sutnqTqBcdzhgTA4G6EnsCpZHenlNh8SqtE=
-From: Roman Gushchin <roman.gushchin@linux.dev>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Keith Busch <kbusch@kernel.org>,  Roman Gushchin
- <roman.gushchin@linux.dev>,  sashiko@lists.linux.dev
-Subject: Re: request to subscribe linux-nvme
-In-Reply-To: <20261204081420.GA16447@lst.de> (Christoph Hellwig's message of
-	"Fri, 4 Dec 2026 09:14:20 +0100")
-References: <as5G7HWh3TovdMOq@kbusch-mbp>
-	<7ia4h5ip8teq.fsf@castle.c.googlers.com> <as6CeWap_6TyitY4@kbusch-mbp>
-	<20261204081420.GA16447@lst.de>
+	b=anpvXsmEAC6K2a4/hmBWRWA7N8UcGL2si+t6fwngg28jzJ0lZCQRzAlQwrTgryndf
+	 QfNKeavQ2xjymlyGQ3Yc3U2LsKNgRcnfcgvDYPznpUbguPKWilSUrG/zQ6YA64sV+f
+	 pgbWjqS7IrOF0MC+CKjNfaIl3yoLmefTg9SVtIbm8mTrEAsZa+820nZZ1dMR33tRlp
+	 Ev2dLTtH+k6HjvueNox54UVmxqy20NKLfjqaC392VqkqtfwyJzViJaet8OIQYRRuEs
+	 iVxYN3VNum0+YWT7HntQc0zkQZ0SRyZRndfMJgjo4Oho4WKbiIYpv7Ewxp5kBumjQX
+	 U3SLS9NABRdBA==
+From: Roman Gushchin <roman@kernel.org>
+To: Stefan Metzmacher <metze@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>,  Namjae Jeon
+ <linkinjeon@kernel.org>,  Roman Gushchin <roman.gushchin@linux.dev>,
+  sashiko@lists.linux.dev
+Subject: Re: Fwd: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in
+ rdma_disconnect()
+In-Reply-To: <d85bfa62-ae92-427d-9f4d-b93e445612d9@samba.org> (Stefan
+	Metzmacher's message of "Fri, 4 Dec 2026 09:59:34 +0100")
+References: <sashiko-outbox-245836@kernel.org>
+	<90c481a1-9d53-4f2f-937d-c59121942673@samba.org>
+	<4938508f8c4c862a43b0674a07c44123@manguebit.org>
+	<7ia48q25ho2z.fsf@castle.c.googlers.com>
+	<d85bfa62-ae92-427d-9f4d-b93e445612d9@samba.org>
 User-Agent: mu4e 1.12.15; emacs 30.2
-Date: Thu, 10 Dec 2026 01:37:28 +0000
-Message-ID: <7ia4wlphapbb.fsf@castle.c.googlers.com>
+Date: Thu, 10 Dec 2026 01:39:31 +0000
+Message-ID: <7ia4o6atap7w.fsf@castle.c.googlers.com>
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -59,35 +67,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Christoph Hellwig <hch@lst.de> writes:
+Stefan Metzmacher <metze@samba.org> writes:
 
-> We get a relatively high amount of "does not apply" for nvme.
-> This seems beause Sashiko doesn't try to apply the patches to the
-> actual nvme branches (nvme-<ver>, where <ver> is the current
-> and next merge window, but instead tries the not relevant and
-> very out of data master branch instead.  So it looks like we'll need
-> to update the configuration somehow.
-
-Must be fixed now.
-
-Thanks
-
+> Hi Roman,
 >
-> On Tue, Oct 13, 2026 at 01:11:53PM -0600, Keith Busch wrote:
->> On Tue, Oct 13, 2026 at 04:19:41PM +0000, Roman Gushchin wrote:
->> > Keith Busch <kbusch@kernel.org> writes:
->> > 
->> > > Hi,
->> > >
->> > > Christoph and I maintain the linux-nvme driver and we would like to
->> > > subscribe our mailing list to the sashiko review system. Our mailing
->> > > list can be found on lore here:
->> > >
->> > >   https://lore.kernel.org/linux-nvme/
->> > 
->> > Sure, added, will roll out later today. Do you want email delivery or
->> > just web ui?
->> 
->> Thanks! Let's start with the email delivery enabled. If it's too much,
->> maybe we can change it later, but I'm okay with seeing emails for now.
-> ---end quoted text---
+>>> Stefan Metzmacher <metze@samba.org> writes:
+>>>
+>>>> I'm wondering if linux-cifs should also have similar setting
+>>>> for sashiko like linux-rdma. I find it useful to get the report
+>>>> by mail, it also means it's obvious that a vN+1 posting is needed.
+>>>> before starting to review.
+>>>>
+>>>> What do you think?
+>>>
+>>> Yes, I find it very useful, too.
+>>>
+>>> Roman, could you please set up
+>>>
+>>>          linux-cifs@vger.kernel.org
+>>>
+>>> to receive sashiko's review over email?
+>> Sure, done. Will roll out it tomorrow.
+>
+> Thanks!
+>
+> So far I'm able to see bugs found by sashiko for the smbdirect code,
+> most likely because I'm listed there as reviewer.
+>
+> Would it be possible that I can get access to the smb client and server bugs,
+> while not listed on the specific MAINTAINERS sections
+> (and I prefer to not being listed as reviewer there)
+>
+> If there's an easy have to archive that, it would be great,
+> if not that's also fine.
+>
+> metze
+
+Hello!
+
+I can grant you access if there is an explicit ack from corresponding
+maintainers. Please, send an email with me and them in cc and ask them
+to confirm.
+
+Thank you!
