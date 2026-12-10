@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866772;
-	b=yliFqQ2PjhcyKplS96eyyo3Li8WfJD2eUe08R/Z0n9IJ3vy44mYhQ/0b60zmPRNE4I99
-	 xvzhDuFbqoMBDML6pqqolrX+9oMrSurZ6uJK2ou6ml2SxQz5BTkvAnUXSg3NYUB7IKr+I
-	 DSM0keR3pqOsCttDqdNFGWLGRbESzNSaxxNlDdmBL87fhJF14D8SefqTXbXc2ZrLh7Kip
-	 QrXsVStdb4rXw2mmJNmF0zdNxNu18v/2CY4qtVVYoK6XWlyEKWZAJbDMtP5mlRP86pRSj
-	 ABr9YvtWchtVBlCprUoOxQH/m5IrmlMebxyBpwXqrJ3vheguoDIrYjmfpuClhlWSTrQ==
+	t=1796867336;
+	b=MchXBBrJRH8H5DODemfCjjvc0P2lkSyPyiL811f9WrXSjeBz2HPwMkF6FhRKV2HB+Q8j
+	 +l/HN4jhlmnEjGyH4vyTBIGeCk4Lf3nWiS7DU7GdalhJNC8wohsaWDaBp7Xc1Hm9XKax/
+	 lHQy67ONQZRX8kzsx261QEaEauOtwxWzsRw9Jf+pcbDOy6+c8h9AxEvUTv/bmvjTxdTuV
+	 OhZvcNHXMjkhWXHvKvN+lc/OvvegrMLrYfsiasUnyghkUjHZkdT/pgfuo1ytWZS3x6jwK
+	 kRPQPRcCKRUiKvUt95GGCZN6Ox26piJfojHDmB94YIgcH1gz1sgYsmBl7S9KGje2Mtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866772;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=8q1NA/8G26okg+DeIB9W5Xg3fR4+alFse98HeLyr97M=;
-	b=RoexYrpVMv21xenFDhRlMJ5EnZL0BLCNTj/SaJfDbtBrmV9/aWkRxAD7sdFDr7fJHSra
-	 RF4n7i37ZVYGVKTBOhDLWEoLU5/McFr5MNHQMokJRfQHJmOoGUIq2VJt716YkotefJhEH
-	 ap1lHVSS9DSZBkRrKGxKRFaV5RWiqztgu8FkiqRSsbLe8rG8urC3H+bG7fCKB8ZMxiS/I
-	 upvbJk/iBliMS7wv7NHSYETrGRmLRsLiaDBzP4IJOXy0RNvZgFGOv7UTcfCif49C7bMJn
-	 hx529tkiAJkvrW1DrrXyYveLAeOAPuHVvIb5L3bqCT2aUnRqEd25JHgpHlVZ6ON7ARg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867336;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Xviw4loM8BIBBq2KAFawFLoCjKtF/pwvejtv9SQbjn0=;
+	b=4aHvTNQhwm0FztqE+xKm81WhlrGVOvn5Xo85nfpB11n7hZwMv1fIMrdhFIxqXu8s7Xxf
+	 sXJG7WirCgU0pN6BMAikBlKPK9gU1/BekJvRe04iEkbvqFtpC6EwJXMxpqyEePDvWQBPf
+	 +Nulv7U2f1skrcF10TgJCN3JJGuIiLSoNB4mYZqP5jPaGwlLauHNDkwq62EuctGdLovsO
+	 xe5o37fzRXFQv0F61JqRzxNDY7EIGbUhhv8AX7kZlCXPz0wDDzCe986jNidVHtDdhdRD9
+	 uVbq6CoJvFAW44yS2L5cLOQl0p+LzkagXgjrL6UVfnCRGninBt0Ff5dOUyACzqiWQSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anpvXsmE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bwoLd8NH;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBEA606A327
-	for <sashiko@lists.linux.dev>; Thu, 10 Dec 2026 01:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D5C606A31A
+	for <sashiko@lists.linux.dev>; Thu, 10 Dec 2026 01:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D5C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anpvXsmE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DEF31F0092B;
-	Thu, 10 Dec 2026 01:39:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796866772;
-	bh=8q1NA/8G26okg+DeIB9W5Xg3fR4+alFse98HeLyr97M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=anpvXsmEAC6K2a4/hmBWRWA7N8UcGL2si+t6fwngg28jzJ0lZCQRzAlQwrTgryndf
-	 QfNKeavQ2xjymlyGQ3Yc3U2LsKNgRcnfcgvDYPznpUbguPKWilSUrG/zQ6YA64sV+f
-	 pgbWjqS7IrOF0MC+CKjNfaIl3yoLmefTg9SVtIbm8mTrEAsZa+820nZZ1dMR33tRlp
-	 Ev2dLTtH+k6HjvueNox54UVmxqy20NKLfjqaC392VqkqtfwyJzViJaet8OIQYRRuEs
-	 iVxYN3VNum0+YWT7HntQc0zkQZ0SRyZRndfMJgjo4Oho4WKbiIYpv7Ewxp5kBumjQX
-	 U3SLS9NABRdBA==
-From: Roman Gushchin <roman@kernel.org>
-To: Stefan Metzmacher <metze@samba.org>
-Cc: Paulo Alcantara <pc@manguebit.org>,  Namjae Jeon
- <linkinjeon@kernel.org>,  Roman Gushchin <roman.gushchin@linux.dev>,
-  sashiko@lists.linux.dev
-Subject: Re: Fwd: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in
- rdma_disconnect()
-In-Reply-To: <d85bfa62-ae92-427d-9f4d-b93e445612d9@samba.org> (Stefan
-	Metzmacher's message of "Fri, 4 Dec 2026 09:59:34 +0100")
-References: <sashiko-outbox-245836@kernel.org>
-	<90c481a1-9d53-4f2f-937d-c59121942673@samba.org>
-	<4938508f8c4c862a43b0674a07c44123@manguebit.org>
-	<7ia48q25ho2z.fsf@castle.c.googlers.com>
-	<d85bfa62-ae92-427d-9f4d-b93e445612d9@samba.org>
-User-Agent: mu4e 1.12.15; emacs 30.2
-Date: Thu, 10 Dec 2026 01:39:31 +0000
-Message-ID: <7ia4o6atap7w.fsf@castle.c.googlers.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bwoLd8NH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796867332; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Xviw4loM8BIBBq2KAFawFLoCjKtF/pwvejtv9SQbjn0=;
+	b=bwoLd8NHNrCaKEjQcRFW9wgD7sKKz45+zkSf7VXYPTviaJd+drgCb4wTeUyIYyOLThw5R1OAV8iZjNnMqQF3AeGeYnJxHFnpmLvSJN24LcW6v0N8YJeFuivy4ki2DXTtHbI+vDVPVOhssTnjlN5jqQz1pYr2MqN7HoSnTRgj0Jg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGv60UO_1796867330;
+Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGv60UO_1796867330 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:48:51 +0800
+Message-ID: <783bad87-7831-4520-a083-c3d43b9ccbce@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 09:48:50 +0800
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -65,48 +53,43 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: could you open a ticket for configuring sashiko
+To: Roman Gushchin <roman@kernel.org>, Heming Zhao <heming.zhao@suse.com>
+Cc: sashiko@lists.linux.dev, roman.gushchin@linux.dev,
+ Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>
+References: <d2ebd8e8-5110-4c70-a7ce-47b6379d18aa@suse.com>
+ <7ia45wx1c436.fsf@castle.c.googlers.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <7ia45wx1c436.fsf@castle.c.googlers.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Stefan Metzmacher <metze@samba.org> writes:
 
-> Hi Roman,
->
->>> Stefan Metzmacher <metze@samba.org> writes:
->>>
->>>> I'm wondering if linux-cifs should also have similar setting
->>>> for sashiko like linux-rdma. I find it useful to get the report
->>>> by mail, it also means it's obvious that a vN+1 posting is needed.
->>>> before starting to review.
->>>>
->>>> What do you think?
->>>
->>> Yes, I find it very useful, too.
->>>
->>> Roman, could you please set up
->>>
->>>          linux-cifs@vger.kernel.org
->>>
->>> to receive sashiko's review over email?
->> Sure, done. Will roll out it tomorrow.
->
-> Thanks!
->
-> So far I'm able to see bugs found by sashiko for the smbdirect code,
-> most likely because I'm listed there as reviewer.
->
-> Would it be possible that I can get access to the smb client and server bugs,
-> while not listed on the specific MAINTAINERS sections
-> (and I prefer to not being listed as reviewer there)
->
-> If there's an easy have to archive that, it would be great,
-> if not that's also fine.
->
-> metze
 
-Hello!
+On 12/10/26 9:33 AM, Roman Gushchin wrote:
+> Heming Zhao <heming.zhao@suse.com> writes:
+> 
+>> Hi Roman,
+>>
+>> I created a PR to enable Sashiko review results for the ocfs2-devel mailing list
+>> and the recipients.
+>>
+>> PS: Joseph, Mark and Joel are the ocfs2 maintainers.
+>>
+>> PR: https://github.com/sashiko-dev/sashiko/pull/990
+> 
+> Is everybody fine with this? Should I merge it?
+> 
 
-I can grant you access if there is an explicit ack from corresponding
-maintainers. Please, send an email with me and them in cc and ask them
-to confirm.
+Hi Roman,
 
-Thank you!
+Checked the latest policy and you've already merged the request I sent before.
+
+So the current policy is:
+reply_to = ["author", "list"]
+
+I think it is enough now.
+
+Thanks,
+Joseph
