@@ -1,68 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797005410;
-	b=J5t5pgqh4Bn3ueyePJG2S0gVNN/7Pjt5PZhepKkUCgNCxiUf9Jr/eHh5LhtKKV73leww
-	 5r6Zi5hrdxRhuI//BQIXWaKR3GPlnKM6CNPNr6KewzSQY1ruzCszno8PwfU35lfaB2RUS
-	 +EJ0qaikXETxW0nblrO5t5RhsI7VspAa9VFGF9gPDjHOJXF50NaevYZQkRxeDWYuzLuA2
-	 vCL/xe3x95HGheTfbcDtTh/jWHtw+Hj6vZXd493mCMWgFXne4ciMTGFq6mOi8RUs5pJO1
-	 ZMLirjVrzDjpkprrCdLtrTbrbW8tPJMbBatgQAHABTzCBDvGayvFWkrwxZqcP8RREKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005410;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=;
-	b=tU6eRv4JFmqt3XbVtcrMaGCM/sWhFuEVPVZLvRuiloVFcJRwdo8wG8MqjUU2VWM7pMpi
-	 6Tsd3o/KqPE9MzscKSvWnDg+rrSQNbFgoPta1L7o2BxImMaMxqES6nO27io9Z9mCklLuT
-	 0H/jrBD/QZQh9KBDV46XTa05DgwWqVJ3pPNcc6lRJt4lbMLif6taWORnSzYQsd/QYOJoV
-	 WH4Lm2r0Ux3MkLtQ5yY4pPPMCSVqSx4d3q/aDHUqJ2bD0Pg/eW6ikfdlTTFq0rNb0/bUV
-	 Ae930gLfi1BJmIfkpApwjqv4YhK8K9mxsx1K++iAFLnDHY8xR2aROUeQ4Z1wlINv88A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VC2moQ58;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798063586;
+	b=prGbvMJvUerJvqtPddi9XZAnz0r0TJR7JI7ENwUP0AIhW5Vflasy1S8vNlzxgkui3d3U
+	 GYgcJ/idFbhEa1vshWALYeDCTnDiiFWO83c3AbfbgCrsqO2rvdYtk3wWctaHxhm4Dt7pf
+	 rudohUH0o9XSpO/E1L9zjURr2jFp+zQYhlq8BHgd2VLjdj5Q/3Av3VDX/TyBI/VPrrvXy
+	 Txj8T51QGj8VTFwrj2ZWY2nabVJRM7/yIKwnZPrCb6ZyIwuIsAX8F0B0ExZ5GhmWC8oUe
+	 RBYGPINkGBLU7WDFDL2EK5XIGV3t3NUHQQmLz8YHMqxr8c0i650aSkah/LLU3BQo9XQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063586;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=YfqVhBCfEnq59POsr8s+DLUUrrI6DGBC/D+OS4rhAPI=;
+	b=bnpQ9G+ocXyGU17nhi/bwinSocolQwlJ5GIEIecDAdgyIpd4c3dN1AZiIvJ3+x8CJr6K
+	 dNCWu0J1nZ2WStfx0/o2zenms3ijbH4K/7kUWEDhPNQbMGxCDMPlsT3CyTwdRPcsC+5AD
+	 NcYMDmRAt0frIxCZEfHZBZ8XuZPqWJNnxv2PB4wXltxCKIS2ZNxAuBSXPWPU0LgSHvY0s
+	 NYktkTAlWq+QBcjq4fw4ploqQe3Um4teMxdRMUKnkBQkBDS2qQi/PwhnZV1htCZ/4x9vt
+	 iXg+VFBPpKNuoW66hCY/o3pFZjJyh2wHPZ1nNnE/8hhqtDGEEHhkykG45OXncfu2Spg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AA15iA3c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034FE606A31A;
-	Fri, 11 Dec 2026 16:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B831C606A31A
+	for <sashiko@lists.linux.dev>; Wed, 23 Dec 2026 22:06:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VC2moQ58
-ARC-Seal: i=1; a=rsa-sha256; t=1797005408; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=P+w/59MtQc7oi7CT8KcALFgEEifBIwrb/+o6LSYMi30k1IhKg/sGL4zEj+B0PB/JAZN1Rbl5Jy+jZrWhsvKXSTZ+4y54p5A7tNL3mEmub3ihUW5IKvH3vdLWhSybEEBqh7xjZoNxCFuLAaBwOhnlzkai23zqpYrbgr0Zzm4MoIY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797005408; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=; 
-	b=RJ4xA0ep43cDBRakig9lop8RltncMISL7iUpY711Bjv+qiR1nb/vx85/qMkG5wwq/+aJVpOPKXwsvexSzkHQ6UsLk2GDYvR1UuMDBRdhTeiw4sMRPgcO1l5BO2r2WyzMYbEAekkqicpTFHqZ8SWKLcasJiAk1tubyISXz6bR7dQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VC2moQ5884fr2+DI+iwS6c46euQVb1FNUZgsYH/xjtUyfgi0CGowyivo+IZFflFnamF302cAX0Ta3Rtij12/eJ+XwYFrzb3RAUQcjAZbJwNADBFqNewmR6jt1wZmA7xjceNWun+zDvEx2bt0gAvxKxOn9xVCST6uecFB4gx7tU1uNaWSXrD58cMEFzjh+mmlGMtqGbAEsr/yWEV3kJykGRdtu6JABwBth0hxNODVCxqWsZRMMH7llJTyJGpDXZ8GN4y7PLXsKlJBjcMvm1vukYMnNu6cjScaxZE6KqfuDbcEA89YXNeIcxICpcUYp+5AMcs5h26dYKVg8TBxxexPlw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797005406237839.7076194261707;
-	Fri, 11 Dec 2026 08:10:06 -0800 (PST)
-Message-ID: <5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe>
-Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org, 
-	linux-leds@vger.kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, 
-	roman.gushchin@linux.dev, sashiko@lists.linux.dev
-In-Reply-To: <20261211000300.2073871-3-aambrozewicz@nvidia.com>
-References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
-	 <20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
-	 <sashiko-outbox-260834@kernel.org>
-	 <e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
-	 <20261211000300.2073871-3-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 12 Dec 2026 00:04:59 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AA15iA3c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2681F000D9;
+	Wed, 23 Dec 2026 22:06:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798063586;
+	bh=YfqVhBCfEnq59POsr8s+DLUUrrI6DGBC/D+OS4rhAPI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=AA15iA3caBwmGscSvc85UkI5A2N+8gyUzyWwnLwGN8Zz9SiQC50gzuGb5hPc3epc4
+	 oBUQ4oyho09HWgkC9bOlF1XNv/B09OIgA2l0xmb6l2Ovxs4dN+AuujthGIBldzoir5
+	 Z+bjT0UCen05k7/N7cGkS9ZjzAVwJfwSEvZ5J4uTFKV9toy6Bgti+q8XmNXEyxTEEy
+	 aaVh9sfAnup8hh8ZRztDa7eXTE4gkHxntNGURUryvsO61KKmDMwyTMlUJiBKINu0vn
+	 J51jg7mNLdHsQ349nvWAebazRcVZxj2/Dp0k0A+qZF/BWoqLc8vQfJqY8bb5Uz2h40
+	 jUN7PjgkkP9gA==
+From: Roman Gushchin <roman@kernel.org>
+To: Stefan Metzmacher <metze@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>,  Namjae Jeon
+ <linkinjeon@kernel.org>,  Roman Gushchin <roman.gushchin@linux.dev>,
+  sashiko@lists.linux.dev
+Subject: Re: Fwd: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in
+ rdma_disconnect()
+In-Reply-To: <39dc59c0-162c-4add-a9ab-fbfa3089a2e5@samba.org> (Stefan
+	Metzmacher's message of "Fri, 11 Dec 2026 01:24:09 +0100")
+References: <sashiko-outbox-245836@kernel.org>
+	<90c481a1-9d53-4f2f-937d-c59121942673@samba.org>
+	<4938508f8c4c862a43b0674a07c44123@manguebit.org>
+	<7ia48q25ho2z.fsf@castle.c.googlers.com>
+	<d85bfa62-ae92-427d-9f4d-b93e445612d9@samba.org>
+	<7ia4o6atap7w.fsf@castle.c.googlers.com>
+	<39dc59c0-162c-4add-a9ab-fbfa3089a2e5@samba.org>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Wed, 23 Dec 2026 22:06:25 +0000
+Message-ID: <7ia4jykz7iu6.fsf@castle.c.googlers.com>
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -72,43 +67,107 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain
 
-Hi Adrian,
+Stefan Metzmacher <metze@samba.org> writes:
 
-On Fri, 2026-12-11 at 01:03 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> On Fri, Dec 11, 2026 at 02:37:31AM +0800, Rong Zhang wrote:
-> > Usually cleanness is preferred over backportability, as it's always
-> > possible to submit a dedicated backport patch afterward. Thus, I'd
-> > suggest adding a v6.5+ version constraint to PATCH 4 with a comment
-> > separated by `---' stating that it will be backported to v6.1 in a
-> > dedicated patch.
->=20
-> Thanks. I don't think a version limit is needed, because the build
-> failure Sashiko predicts does not happen: cleanup.h and guard(mutex)
-> have been backported to the older stable trees. include/linux/mutex.h
-> has DEFINE_GUARD(mutex, ...) at line 228 in v5.10.276 and at line 250
-> in v5.15.227 and v6.1.194. With patches 3 and 4 cherry-picked in that
-> order, drivers/leds/led-class-multicolor.o builds without warnings on
-> all three.
+Hi Stefan,
 
-Thanks for the clarification. So LTS kernels seem to have backported the
-cleanup helpers. I personally don't use LTS kernels at all so I didn't
-verify that myself.
-
-+CC Roman, the Sashiko list
-
-Apparently Sashiko threw false positives on backportability without
-correct verification. Perhaps it only checked the commits reachable in
-mainline but not the ones in the stable tree?
+Applied, thank you. Will release soon.
+Sorry for the late reply.
 
 Thanks,
-Rong
+Roman
 
->=20
-> So I plan to keep patch 3 and both stable tags unchanged in v3.
->=20
-> Adrian
+> Hi Roman,
+>
+> thanks a lot for granting me access to the CIFS and KSMBD bugs
+> (2030875c69cf "project: grant metze@samba.org access to SMB client
+> and server bugs"), I can see them now and select which subsystems
+> are displayed.
+>
+> But I noticed a problem with the subsystem selection: if I select only
+> "SMBDIRECT (RDMA Stream Transport with Read/Write-Offload, MS-SMBD)"
+> no bug is listed at all, although several bugs are attributed to it
+> (together with CIFS or KSMBD). Selecting only CIFS or only KSMBD
+> works, as does "Select All".
+>
+> With the help of Claude I looked at the code, and it seems the
+> problem is the comma in the SMBDIRECT section title: the bug list
+> in static/index.html sends the selected subsystems joined with ','
+> and the server splits the subsystems parameter at each ',' again.
+> So the SMBDIRECT title is split into "SMBDIRECT (RDMA Stream
+> Transport with Read/Write-Offload" and "MS-SMBD)", which no bug has.
+> This would affect every MAINTAINERS section with a comma in its title.
+>
+> The server code (in src/server.rs, where the subsystems parameter is
+> parsed) seems to already accept a JSON array if the value starts with
+> '[', so Claude proposed this change for the web UI:
+>
+> --- a/static/index.html
+> +++ b/static/index.html
+> @@ -2033,7 +2033,12 @@
+>                          state.selectedSubsystems.size === state.bugSubsystemsList.length &&
+>                          state.bugSubsystemsList.every(s => state.selectedSubsystems.has(s.name));
+>                      if (!allSelected) {
+> -                        url += `&subsystems=${encodeURIComponent(Array.from(state.selectedSubsystems).join(','))}`;
+> +                        // A JSON array, as MAINTAINERS section titles
+> +                        // may contain commas, e.g. "SMBDIRECT (RDMA
+> +                        // Stream Transport with Read/Write-Offload,
+> +                        // MS-SMBD)", which a comma-separated list
+> +                        // would split.
+> +                        url += `&subsystems=${encodeURIComponent(JSON.stringify(Array.from(state.selectedSubsystems)))}`;
+>                      }
+>                  } else if (state.bugSubsystem) {
+>                      url += `&subsystem=${encodeURIComponent(state.bugSubsystem)}`;
+>
+> But I have no clue about Rust (and not much about the web UI), so I
+> can't really judge whether this is correct or the right way to fix
+> it, and it's not tested. Please treat it only as a hint where the
+> problem might be.
+>
+> Thanks!
+> metze
+>
+> Am 10.12.26 um 02:39 schrieb Roman Gushchin:
+>> Stefan Metzmacher <metze@samba.org> writes:
+>> 
+>>> Hi Roman,
+>>>
+>>>>> Stefan Metzmacher <metze@samba.org> writes:
+>>>>>
+>>>>>> I'm wondering if linux-cifs should also have similar setting
+>>>>>> for sashiko like linux-rdma. I find it useful to get the report
+>>>>>> by mail, it also means it's obvious that a vN+1 posting is needed.
+>>>>>> before starting to review.
+>>>>>>
+>>>>>> What do you think?
+>>>>>
+>>>>> Yes, I find it very useful, too.
+>>>>>
+>>>>> Roman, could you please set up
+>>>>>
+>>>>>           linux-cifs@vger.kernel.org
+>>>>>
+>>>>> to receive sashiko's review over email?
+>>>> Sure, done. Will roll out it tomorrow.
+>>>
+>>> Thanks!
+>>>
+>>> So far I'm able to see bugs found by sashiko for the smbdirect code,
+>>> most likely because I'm listed there as reviewer.
+>>>
+>>> Would it be possible that I can get access to the smb client and server bugs,
+>>> while not listed on the specific MAINTAINERS sections
+>>> (and I prefer to not being listed as reviewer there)
+>>>
+>>> If there's an easy have to archive that, it would be great,
+>>> if not that's also fine.
+>>>
+>>> metze
+>> Hello!
+>> I can grant you access if there is an explicit ack from
+>> corresponding
+>> maintainers. Please, send an email with me and them in cc and ask them
+>> to confirm.
+>> Thank you!
