@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063626;
-	b=I0p37INNVW6ZFwK8GiPMFxpuYVBLEfxGx2vRO7frgIVtPa+UWTRXyES79ih92CyhECBa
-	 HdXKD39CDfpzd0tegu+ge48Cml1vtwV9Uxqom+N4yDR+CClJcXrvfZ0GhiTe+4tR1zjO5
-	 qbRfae+ywgWj/+o64uGmljigp8xmPUVkDltYA8PW6/KulbL4n7YQyT8aaTQ8toj4QvSqn
-	 pWMh6bt4HfglGW1/7cnCi+b+QdabEfMr/o1VwbJW9x/rtb2YYO/LFi3ECDLhHcN++gMZL
-	 hlmA2OKPSKuvCEce4cTA0BF0nF560nbW7HSusXUer1SxRD6Gd6ReeQ2tH5BOCgnBZ0w==
+	t=1798319253;
+	b=tEtqXLEVvgPgcAlW72RvQxq/4QYXR4S3SxD561s9m7DD3HO1CFsiHR8ULVKSFtEcfk01
+	 wAHoGx+OOmXAmh0T4rpDU+KrHfLftCz9UkZetXfCPd717JDte3jUqxxou+PyOgHuPyQU8
+	 FX1yabQyuKSjKTw22DfUzrVVdlyIyrVEj7QuJvWWTHCKQTQcdJcMLYD8trr2bcjpT7NM3
+	 zdSlZXYuXORwNmT0SGn+D6oa3RlDoq20MVAyGXdOEEmzlyxuf8ro9ojc3LrZcv/QyGlmE
+	 +QNnMGJg+PJ3qfP/ZD9L43SFbg22kwT6u4RLYikwM9O9LXSugxCTVcODHM8Eunx3Wqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063626;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=r32bsbH8GzB1ff+g/HNXIiGBZ6gz7egqUA8r7IBd3x0=;
-	b=feK+Y4D8E591AASJhhuGy+L2Z/jetPAlBqyt+q7eFoAo3vKFofBC6tQRFPMJ3ZmUbPEU
-	 KKiiK5PjTOYAEFWshr3ZrKVvfk3gzwj50k+AVQX/BnXS4pdOgxZD/wQUJqoSofiFc64UX
-	 JopaL35j+MAkaSWHqQ8LGMFXb9g/Empox2DsatXcaIff+zw5k503tA+TMRknvT/GWOXWj
-	 UopnGp7VmNc1nDslv5InRpASWvf514z6+aB7spfke6WzLoMRk175zqvD2GZJpeCRn+fmk
-	 jh1Tlb2pbrHsPjPONTBxv9HtL+cMRgsifgW3NnELWo5fw8tn8mCOP2/dQWP+4o3aiyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798319253;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=01PIdjTGjkndpk7HTpQAWuXgkG3XzoNlxR/0oTuGPOs=;
+	b=xTj2LrqPkjX5HoQ/zA1zUlkKbeMgf0xuU34lh9WcKaTx2Ps9zNfnTVCwVg/YLRGeGVQH
+	 LgoYBsJNWhXZaYD4MMOJqQwMHuF6xPDys8tvqLRNtriak8uZJQfGTxzmVOIQ324iaob8j
+	 q2XoJXtKpoLxs2YdqrwfvDbkrR6xmdVDBHjgRODZH2k+drnDStMP3wH6616O2IzxViiMM
+	 +Zhare7zRMAgXjlXcm81ViZQnDx8KbaOBuKyzfkTtgAdO/n7rjw+Kej/jnT7THgj6OpQ6
+	 o/2YGwLDIsLoJT93u6Hh8sL7l6hb5sHV67B8/jNQN2ZQOJW5DYUDoGVqwZcTGapuppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy+rEEfx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=CEPWcWDF;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C01606A334;
-	Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DFD606A31A
+	for <sashiko@lists.linux.dev>; Sat, 26 Dec 2026 21:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54DFD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy+rEEfx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C5FD1F000DB;
-	Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798063626;
-	bh=r32bsbH8GzB1ff+g/HNXIiGBZ6gz7egqUA8r7IBd3x0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=cy+rEEfxxoznyHBEIy4/a/6oER8Gde8JQTuREfwWOD9EX3bwiB8wuOQtm5MIprAh0
-	 PqxRh3W/XHSBgDs/u0NU412m60cKCgQqQkUmWnaSil35dDzUJzjklVLXBL9EX49E6e
-	 WUlNxc8ENnajHfBgFWbthP8l9mJJII1QudMQSYlA5AhPhyQypRf09EYFuKzkK92BeF
-	 TO5Vbzpt6CRxEsrjpnplNhZpAMn+Dp1Qz42hlgLY4J3iNOdMosiavzdBVD/Ng5Aycw
-	 kggEqEiVRGBgUcPzOETAU1z6gbmWGFX5SsP2gkyc7+oz3B6BmsBvmJz2c4ckv6yoVX
-	 cMuACAmAvtXNg==
-From: Roman Gushchin <roman@kernel.org>
-To: Rong Zhang <i@rong.moe>
-Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
-  sashiko-reviews@lists.linux.dev,  linux-input@vger.kernel.org,
-  linux-leds@vger.kernel.org,  dmitry.torokhov@gmail.com,  lee@kernel.org,
-  roman.gushchin@linux.dev,  sashiko@lists.linux.dev
-Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
-In-Reply-To: <5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe> (Rong
-	Zhang's message of "Sat, 12 Dec 2026 00:04:59 +0800")
-References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
-	<20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
-	<sashiko-outbox-260834@kernel.org>
-	<e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
-	<20261211000300.2073871-3-aambrozewicz@nvidia.com>
-	<5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Wed, 23 Dec 2026 22:07:05 +0000
-Message-ID: <7ia4bj6b7it2.fsf@castle.c.googlers.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=CEPWcWDF
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3653440E01E1;
+	Sat, 26 Dec 2026 21:07:30 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id XrOlhYw4vYBy; Sat, 26 Dec 2026 21:07:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1798319246; bh=01PIdjTGjkndpk7HTpQAWuXgkG3XzoNlxR/0oTuGPOs=;
+	h=Date:From:To:Cc:Subject:From;
+	b=CEPWcWDFLjlbcZjgLhxApmzI8Onhj/YCFBBxHS+7T2hr1H7jAHav4gr6iu8k3OyDJ
+	 jUbjZS9KlFAuLMeOQoDc1kYAv8NIMsdcj34gKxG2Qo+aF1AEWG6UsXqB8AqhzaBpr5
+	 Hbwf5oXxU4hrVJshKBOKdBfajTzj+u8ISttO2KDF6Jwhx9iX7rfLiNENBwNRkyweZe
+	 Xx3kDVkI2BylMW/vYwX7RBs3hHRIMwbTzEvAVs9UljfKaYyL44H0kMm6HH1sbOHrkd
+	 Fan/8djGpLuUohuxXb2F8ZO4D9PUXMBe6fF4idG4m28ARbwNXcIfE87HWoZQAFCXo/
+	 OaWxuXBb4tVqxNmYKc3Gp8XGBf+u9Tx15pUFYArG+RYvnZPb5iyVe6f0T/035fCFIE
+	 c5YXVluj06N5+WEjXzMlP/qkskDbM7bJ8XhattenwXhqUFJzQJ9BR5qeNs6CJKtrWT
+	 XsOI/aw7XBgozbA0QnicsgSuhxjRXsSxXRfN+p8dJ4zCeY7KACiY7C/n8ly0JHAUsJ
+	 9YVQcA5G7kWwGbE44JHkQYeQXJtw83Ds2HxMOiT5n2cCFUEqGnQwYidYJoUsM+ljk3
+	 qfE6qTeReMUzfSp5sQGpWwswY9e3jn0zNSPtgZVnW8P+QTPy29kFeK7qkg9Hyw4aim
+	 CGw7MYojz5Xs9/ShON93hOEE=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 17FB240E01B4;
+	Sat, 26 Dec 2026 21:07:22 +0000 (UTC)
+Date: Sat, 26 Dec 2026 13:07:20 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: sashiko@lists.linux.dev
+Cc: Roman Gushchin <roman.gushchin@linux.dev>, x86-ML <x86@kernel.org>
+Subject: Add x86@kernel.org to Sashiko tracking
+Message-ID: <20261226210720.GBazAsiFfbE75LiXiT@fat_crate.local>
 X-Mailing-List: sashiko@lists.linux.dev
 List-Id: <sashiko.lists.linux.dev>
 List-Post: <mailto:sashiko@lists.linux.dev>
@@ -66,42 +77,26 @@ List-Unsubscribe: <mailto:sashiko+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 
-Rong Zhang <i@rong.moe> writes:
+Hi folks,
 
-> Hi Adrian,
->
-> On Fri, 2026-12-11 at 01:03 +0100, Adrian Ambrozewicz wrote:
->> Hi Rong,
->> 
->> On Fri, Dec 11, 2026 at 02:37:31AM +0800, Rong Zhang wrote:
->> > Usually cleanness is preferred over backportability, as it's always
->> > possible to submit a dedicated backport patch afterward. Thus, I'd
->> > suggest adding a v6.5+ version constraint to PATCH 4 with a comment
->> > separated by `---' stating that it will be backported to v6.1 in a
->> > dedicated patch.
->> 
->> Thanks. I don't think a version limit is needed, because the build
->> failure Sashiko predicts does not happen: cleanup.h and guard(mutex)
->> have been backported to the older stable trees. include/linux/mutex.h
->> has DEFINE_GUARD(mutex, ...) at line 228 in v5.10.276 and at line 250
->> in v5.15.227 and v6.1.194. With patches 3 and 4 cherry-picked in that
->> order, drivers/leds/led-class-multicolor.o builds without warnings on
->> all three.
->
-> Thanks for the clarification. So LTS kernels seem to have backported the
-> cleanup helpers. I personally don't use LTS kernels at all so I didn't
-> verify that myself.
->
-> +CC Roman, the Sashiko list
->
-> Apparently Sashiko threw false positives on backportability without
-> correct verification. Perhaps it only checked the commits reachable in
-> mainline but not the ones in the stable tree?
+we tip people do find receiving Sashiko reviews as replies via mail a much
+useful feature and would like to request that for patches sent to x86@kernel.org.
 
-Good call, I implemented something, will roll out soon. Let me know if
-you'll see the problem again in the future.
+However, that mailing alias (yeah, it is not a list) receives a loooot of crap
+so subscribing it would only work, IMO, if you guys track patch review per
+Message-ID and do not review a patch multiple times. Yeah, I think you do that
+already and that is all fine but lemme ask to make sure first.
 
-Thanks,
-Roman
+In any case, if possible, please send Sashiko review mails of patches sent to
+x86@kernel.org too, pls.
+
+Thanks a lot!
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
